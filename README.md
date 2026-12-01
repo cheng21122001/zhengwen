@@ -16,7 +16,7 @@
 - 按截止日从近到远排；21 天内截止的标「即将截止」，已截止的默认隐藏。
 - 想投 / 已投 / 不投 的标记存在各设备浏览器的 localStorage 里，按比赛 `id` 记，不同设备不互通。
 - 改了页面文件（不含数据）要把 `sw.js` 顶部的 VERSION 加一。
-- 本地预览：`python3 -m http.server 8821`。图标：`node tools/make-icons.mjs`。
+- 本地预览：`python3 -m http.server 8821`。图标源稿是 `tools/icon.html`，改完跑 `tools/make-icons.sh`（无头 Chrome 截图，要本机有 Songti SC）。
 
 ## data/contests.json 格式
 

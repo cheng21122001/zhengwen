@@ -2,7 +2,7 @@
    改了任何页面文件就把 VERSION 加一（数据文件不用）。
 */
 
-const VERSION = "zhengwen-v1";
+const VERSION = "zhengwen-v2";
 const ASSETS = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest",
                 "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 const DATA = "data/contests.json";

@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>征文</title>
-<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="本月在征、能投的中文文学比赛。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
+<div class="wrap">
 <header>
   <h1>征文</h1>
   <p id="meta"></p>
@@ -26,7 +31,7 @@
 </nav>
 
 <main>
-  <ol id="list"></ol>
+  <ol id="list"><li class="skel"></li><li class="skel"></li><li class="skel"></li></ol>
   <p id="empty" hidden></p>
 
   <section id="upcoming" hidden>
@@ -48,6 +53,7 @@
     </details>
   </section>
 </main>
+</div>
 
 <script src="app.js"></script>
 </body>

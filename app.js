@@ -38,6 +38,7 @@ async function init() {
     data = await r.json();
   } catch {
     $("#meta").textContent = "数据读不到，检查网络后刷新。";
+    $("#list").innerHTML = "";
     return;
   }
   data.contests.forEach(c => { c._left = daysLeft(c.deadline); });
@@ -97,11 +98,11 @@ function render() {
   const soon = live.filter(c => c._left <= SOON_DAYS).length;
   const past = all.length - live.length;
   const upd = data.updated ? `${data.updated} 整理` : "还没整理过";
-  $("#meta").textContent = `${upd} · 在征 ${live.length} 个 · 三周内截止 ${soon} 个` + (past ? ` · 已截止 ${past} 个` : "");
+  $("#meta").innerHTML = `${upd} · 在征 <span class="n">${live.length}</span> 个 · 三周内截止 <span class="${soon ? "soon" : "n"}">${soon}</span> 个` + (past ? ` · 已截止 ${past} 个` : "");
 
   const shown = all.filter(visible);
   const list = $("#list");
-  list.innerHTML = shown.map(card).join("");
+  list.innerHTML = shown.map((c, i) => card(c, i)).join("");
   const empty = $("#empty");
   empty.hidden = shown.length > 0;
   empty.textContent = all.length ? "这组筛选下没有比赛。" : (data.summary || "还没有数据。");
@@ -110,6 +111,7 @@ function render() {
     const id = h.closest(".item").dataset.id;
     open.has(id) ? open.delete(id) : open.add(id);
     h.closest(".item").classList.toggle("open");
+    h.setAttribute("aria-expanded", open.has(id));
   });
   list.querySelectorAll(".marks .chip").forEach(b => b.onclick = () => {
     const id = b.closest(".item").dataset.id;
@@ -119,13 +121,15 @@ function render() {
   });
 }
 
-function card(c) {
+function card(c, i) {
   const m = marks[c.id] || "";
   const tags = [];
-  if (c._left >= 0 && c._left <= SOON_DAYS) tags.push(`<span class="tag soon">即将截止</span>`);
-  if (c.status === "待确认") tags.push(`<span class="tag pending">待确认</span>`);
-  if (c.essay_style) tags.push(`<span class="tag essay">命题/现场</span>`);
-  if (m) tags.push(`<span class="tag mark">${esc(m)}</span>`);
+  const isSoon = c._left >= 0 && c._left <= SOON_DAYS;
+  if (isSoon) tags.push(`<span class="tag soon">即将截止</span>`);
+  if (c.status === "待确认") tags.push(`<span class="tag">待确认</span>`);
+  if (c.essay_style) tags.push(`<span class="tag">命题/现场</span>`);
+  if (m) tags.push(`<span class="tag">${esc(m)}</span>`);
+  const [y, mo, d] = c.deadline.split("-");
 
   const rows = [
     ["截止", `${esc(c.deadline)}（${esc(c.deadline_tz)}）`],
@@ -142,15 +146,18 @@ function card(c) {
     ["链接", `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.link)}</a>`]
   ].filter(Boolean);
 
-  return `<li class="item${open.has(c.id) ? " open" : ""}${m === "不投" ? " dim" : ""}" data-id="${esc(c.id)}">
-    <button class="head">
-      <p class="name">${esc(c.name)}<span class="tags">${tags.join("")}</span></p>
-      <span class="line"><b>${esc(c.deadline)}</b> ${leftText(c._left)} · ${esc(c.region)} · ${esc(c.genres.join("、"))} · ${esc(c.script)}</span>
+  return `<li class="item${open.has(c.id) ? " open" : ""}${m === "不投" ? " dim" : ""}${isSoon ? " soon" : ""}" data-id="${esc(c.id)}" style="--i:${Math.min(i, 12)}">
+    <button class="head" aria-expanded="${open.has(c.id)}">
+      <span class="date"><span class="md">${+mo}.${+d}</span><span class="y">${y}</span></span>
+      <span>
+        <span class="name">${esc(c.name)}<span class="tags">${tags.join("")}</span></span>
+        <span class="line"><span class="left">${leftText(c._left)}</span> · ${esc(c.region)} · ${esc(c.genres.join("、"))} · ${esc(c.script)}</span>
+      </span>
     </button>
-    <div class="body">
+    <div class="body"><div><div class="body-in">
       <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
       <div class="marks">${MARKS.map(x => `<button class="chip" aria-pressed="${m === x}">${x}</button>`).join("")}</div>
-    </div>
+    </div></div></div>
   </li>`;
 }
 
