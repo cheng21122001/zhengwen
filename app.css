@@ -61,6 +61,32 @@ h1 {
 #meta .n { color: var(--ink); font-weight: 600; }
 #meta .soon { color: var(--accent); font-weight: 600; }
 
+/* 视图切换 */
+#views { display: flex; gap: 22px; margin: -4px 0 20px; }
+.view {
+  border: 0; background: none; padding: 0 0 4px; cursor: pointer;
+  font-family: var(--serif); font-size: 15px; font-weight: 600; color: var(--faint);
+  border-bottom: 2px solid transparent; transition: color .2s, border-color .2s;
+}
+.view:hover { color: var(--soft); }
+.view[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
+body[data-view="year"] .row[data-key="mark"],
+body[data-view="year"] .row[data-key="opts"],
+body[data-view="year"] #upcoming,
+body[data-view="year"] #excluded,
+body[data-view="year"] #sources { display: none; }
+
+/* 全年视图的月份分组 */
+.month {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 22px 0 6px; border-bottom: 1px solid var(--ink);
+  font-family: var(--serif); font-size: 13px; font-weight: 600; color: var(--soft);
+}
+.month:first-child { padding-top: 4px; }
+.month.current { color: var(--accent); border-color: var(--accent); }
+.date .md.span { font-size: 13px; letter-spacing: 0; color: var(--soft); padding-top: 3px; }
+.item.soon .date .md.span { color: var(--accent); }
+
 /* 筛选 */
 #filters { display: grid; gap: 8px; margin-bottom: 26px; }
 .row { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }

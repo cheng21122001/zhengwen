@@ -59,3 +59,32 @@ if (errs.length) {
   process.exit(1);
 }
 console.log(`通过：${d.contests.length} 个比赛，${d.upcoming.length} 条预计开征`);
+
+/* ---------- data/calendar.json：每年惯例比赛 ---------- */
+const calFile = process.argv[3] || new URL("../data/calendar.json", import.meta.url);
+let cal;
+try {
+  cal = JSON.parse(readFileSync(calFile, "utf8"));
+} catch (e) {
+  console.error("calendar.json 解析失败：" + e.message);
+  process.exit(1);
+}
+const cerrs = [];
+const MONTH = m => m === null || (Number.isInteger(m) && m >= 1 && m <= 12);
+if (!Array.isArray(cal.items)) cerrs.push("calendar.items 必须是数组");
+const cids = new Set();
+(cal.items || []).forEach((c, i) => {
+  const w = `calendar.items[${i}]（${c.name || "无名"}）`;
+  for (const k of ["id", "name", "organizer", "region", "window", "status", "eligibility", "genres", "link"]) need(c, k, w);
+  if (cids.has(c.id)) cerrs.push(`${w} id 重复`);
+  cids.add(c.id);
+  if (!MONTH(c.open_month) || !MONTH(c.close_month)) cerrs.push(`${w} open_month/close_month 须是 1–12 或 null`);
+  if (!Number.isInteger(c.last_seen)) cerrs.push(`${w} last_seen 须是年份整数`);
+  if (c.region && !REGIONS.includes(c.region)) cerrs.push(`${w} region 取值不对`);
+  if (c.status && !STATUS.includes(c.status)) cerrs.push(`${w} status 取值不对`);
+  if (!Array.isArray(c.genres) || c.genres.some(g => !GENRES.includes(g))) cerrs.push(`${w} genres 取值不对`);
+  if (c.ai && !AI.includes(c.ai)) cerrs.push(`${w} ai 取值不对`);
+});
+cerrs.push(...errs.splice(0));
+if (cerrs.length) { console.error(cerrs.join("\n")); process.exit(1); }
+console.log(`通过：年历 ${cal.items.length} 项`);

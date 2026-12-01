@@ -18,6 +18,14 @@
 - 改了页面文件（不含数据）要把 `sw.js` 顶部的 VERSION 加一。
 - 本地预览：`python3 -m http.server 8821`。图标源稿是 `tools/icon.html`，改完跑 `tools/make-icons.sh`（无头 Chrome 截图，要本机有 Songti SC）。
 
+## data/calendar.json（全年惯例）
+
+每年固定举办、她有资格或可能有资格投的比赛，app 的「全年惯例」按 `close_month` 分组，从本月往后排。
+字段：`id` `name` `organizer` `region` `open_month` `close_month`（1–12，不知道填 null，跨年如 10→1 也行）
+`window`（往届征件期原话，如「2026 届 6 月 1 日至 8 月 2 日」）`last_seen`（最近核实的届次年份）
+`status`（可投 / 待确认）`eligibility` `genres` `theme` `script` `ai` `essay_style` `notes`（可选）`link`。
+限设籍、限本国国籍的比赛不收进来。
+
 ## data/contests.json 格式
 
 ```json

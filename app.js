@@ -1,4 +1,6 @@
-/* app.js — 读 data/contests.json，按截止日排好，能筛、能标记。
+/* app.js — 两个视图：
+   本月在征：读 data/contests.json，按截止日排好，能筛、能标记。
+   全年惯例：读 data/calendar.json，按往届截止月份排成一年，从本月开始往后数。
    标记只存在这台设备的 localStorage 里，按比赛 id 记。
 */
 
@@ -11,6 +13,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 let data = null;
+let cal = { items: [] };
+let view = load("zhengwen-view", "now");
 let marks = load(MARK_KEY, {});
 let filters = Object.assign({ region: "全部", genre: "全部", mark: "全部", hideNo: true, showPast: false }, load(FILTER_KEY, {}));
 const open = new Set();
@@ -41,16 +45,30 @@ async function init() {
     $("#list").innerHTML = "";
     return;
   }
+  try {
+    const r = await fetch("data/calendar.json", { cache: "no-cache" });
+    if (r.ok) cal = await r.json();
+  } catch { /* 年历读不到就只显示本月 */ }
   data.contests.forEach(c => { c._left = daysLeft(c.deadline); });
   data.contests.sort((a, b) => a.deadline.localeCompare(b.deadline) || a.name.localeCompare(b.name));
+  renderViews();
   renderFilters();
   render();
   renderExtras();
 }
 
+function renderViews() {
+  document.querySelectorAll("#views .view").forEach(b => {
+    b.setAttribute("aria-pressed", b.dataset.view === view);
+    b.onclick = () => { view = b.dataset.view; save("zhengwen-view", view); renderViews(); renderFilters(); render(); };
+  });
+  document.body.dataset.view = view;
+}
+
 function renderFilters() {
-  const regions = [...new Set(data.contests.map(c => c.region))];
-  const genres = [...new Set(data.contests.flatMap(c => c.genres))];
+  const pool = view === "year" ? cal.items : data.contests;
+  const regions = [...new Set(pool.map(c => c.region))];
+  const genres = [...new Set(pool.flatMap(c => c.genres))];
   const rows = {
     region: ["全部", ...regions],
     genre: ["全部", ...genres],
@@ -93,6 +111,7 @@ function visible(c) {
 }
 
 function render() {
+  if (view === "year") return renderYear();
   const all = data.contests;
   const live = all.filter(c => c._left >= 0);
   const soon = live.filter(c => c._left <= SOON_DAYS).length;
@@ -184,6 +203,79 @@ function renderExtras() {
       return `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)}</a></li>`;
     }).join("");
   }
+}
+
+/* ---------- 全年惯例 ---------- */
+
+const MONTHS = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"];
+
+function inWindow(c, m) {
+  if (!c.open_month || !c.close_month) return false;
+  return c.open_month <= c.close_month
+    ? m >= c.open_month && m <= c.close_month
+    : m >= c.open_month || m <= c.close_month;
+}
+
+function renderYear() {
+  const now = new Date().getMonth() + 1;
+  const items = cal.items.filter(c =>
+    (filters.region === "全部" || c.region === filters.region) &&
+    (filters.genre === "全部" || c.genres.includes(filters.genre)));
+  const live = cal.items.filter(c => inWindow(c, now)).length;
+  $("#meta").innerHTML = `每年固定的比赛 <span class="n">${cal.items.length}</span> 个 · 按往届截止月份排，从本月往后数 · 现在在征 <span class="${live ? "soon" : "n"}">${live}</span> 个`;
+
+  const order = Array.from({ length: 12 }, (_, i) => ((now - 1 + i) % 12) + 1);
+  const groups = order.map(m => [m, items.filter(c => c.close_month === m)]).filter(([, g]) => g.length);
+  const unknown = items.filter(c => !c.close_month);
+  let i = 0;
+  const html = groups.map(([m, g]) => `
+    <li class="month${m === now ? " current" : ""}"><span>${MONTHS[m - 1]}截止</span>${m === now ? '<span class="hint">本月</span>' : ""}</li>
+    ${g.map(c => yearCard(c, now, i++)).join("")}`).join("")
+    + (unknown.length ? `<li class="month"><span>时间未定</span></li>${unknown.map(c => yearCard(c, now, i++)).join("")}` : "");
+
+  const list = $("#list");
+  list.innerHTML = html;
+  const empty = $("#empty");
+  empty.hidden = items.length > 0;
+  empty.textContent = cal.items.length ? "这组筛选下没有比赛。" : "年历还没有数据。";
+  list.querySelectorAll(".head").forEach(h => h.onclick = () => {
+    const id = h.closest(".item").dataset.id;
+    open.has(id) ? open.delete(id) : open.add(id);
+    h.closest(".item").classList.toggle("open");
+    h.setAttribute("aria-expanded", open.has(id));
+  });
+}
+
+function yearCard(c, now, i) {
+  const live = inWindow(c, now);
+  const tags = [];
+  if (live) tags.push(`<span class="tag soon">现在在征</span>`);
+  if (c.status === "待确认") tags.push(`<span class="tag">待确认</span>`);
+  if (c.essay_style) tags.push(`<span class="tag">限定主题</span>`);
+  const span = c.open_month && c.close_month ? `${c.open_month}–${c.close_month}月` : "未定";
+  const rows = [
+    ["往届", esc(c.window)],
+    ["主办", esc(c.organizer)],
+    ["资格", esc(c.eligibility)],
+    ["主题", esc(c.theme || "未说明")],
+    ["繁简", esc(c.script || "未说明")],
+    ["AI", esc(c.ai || "未提及")],
+    c.notes ? ["备注", esc(c.notes)] : null,
+    ["核实", `${c.last_seen} 届`],
+    ["链接", `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.link)}</a>`]
+  ].filter(Boolean);
+  return `<li class="item${open.has(c.id) ? " open" : ""}${live ? " soon" : ""}" data-id="${esc(c.id)}" style="--i:${Math.min(i, 12)}">
+    <button class="head" aria-expanded="${open.has(c.id)}">
+      <span class="date"><span class="md span">${span}</span></span>
+      <span>
+        <span class="name">${esc(c.name)}<span class="tags">${tags.join("")}</span></span>
+        <span class="line">${esc(c.region)} · ${esc(c.genres.join("、"))} · ${esc(c.script || "未说明")}</span>
+      </span>
+    </button>
+    <div class="body"><div><div class="body-in">
+      <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+    </div></div></div>
+  </li>`;
 }
 
 init();
