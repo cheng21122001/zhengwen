@@ -4,10 +4,11 @@
 
 ## 数据怎么来
 
-云端 routine「每月文学征文整理」每月 1 号跑一次：搜索、核对资格，把结果写进 `data/contests.json`，
-推到一个 `claude/` 开头的分支。`.github/workflows/sync-data.yml` 从那个分支只取这一个文件，
-`tools/check-data.mjs` 检查通过才并进 main，再触发 `publish.yml` 发布到 GitHub Pages。
-检查不过就不发布，线上保留上个月的数据。
+她 Mac 上的 Claude 本地定时任务「每月文学征文整理」（`~/.claude/scheduled-tasks/zhengwen-monthly`）每月 1 号 9:00 跑：
+搜索、用 Chrome 读奖金猎人（JS 渲染，WebFetch 读不到）、核对资格，改 `data/contests.json` 和 `data/calendar.json`，
+`tools/check-data.mjs` 通过后直接推 main，`publish.yml` 发布。电脑没开就等下次开 Claude 时补跑。
+
+云端 routine 因为环境网络受限跑不通，已停用。`sync-data.yml`（从 `claude/` 分支取数据）留着备用，云端网络放开后可以再启用。
 
 手动改数据：直接改 `data/contests.json`，跑 `node tools/check-data.mjs`，推 main。
 
