@@ -1,0 +1,53 @@
+# 征文
+
+本月在征、Yuri 有资格投的中文文学比赛。线上：https://cheng21122001.github.io/zhengwen/
+
+## 数据怎么来
+
+云端 routine「每月文学征文整理」每月 1 号跑一次：搜索、核对资格，把结果写进 `data/contests.json`，
+推到一个 `claude/` 开头的分支。`.github/workflows/sync-data.yml` 从那个分支只取这一个文件，
+`tools/check-data.mjs` 检查通过才并进 main，再触发 `publish.yml` 发布到 GitHub Pages。
+检查不过就不发布，线上保留上个月的数据。
+
+手动改数据：直接改 `data/contests.json`，跑 `node tools/check-data.mjs`，推 main。
+
+## 页面
+
+- 按截止日从近到远排；21 天内截止的标「即将截止」，已截止的默认隐藏。
+- 想投 / 已投 / 不投 的标记存在各设备浏览器的 localStorage 里，按比赛 `id` 记，不同设备不互通。
+- 改了页面文件（不含数据）要把 `sw.js` 顶部的 VERSION 加一。
+- 本地预览：`python3 -m http.server 8821`。图标：`node tools/make-icons.mjs`。
+
+## data/contests.json 格式
+
+```json
+{
+  "updated": "2026-12-01",            // 整理日期
+  "month": "2026-12",
+  "summary": "本月共找到 N 个……",     // 一句话
+  "contests": [{
+    "id": "lin-rong-san-2027",         // 稳定 id：拼音或英文短横线 + 届次年份；同一届比赛每月沿用同一个 id
+    "name": "第二十三届林荣三文学奖",
+    "organizer": "林荣三文化公益基金会",
+    "region": "台湾",                   // 台湾 / 香港 / 新加坡 / 马来西亚 / 中国大陆 / 其他
+    "deadline": "2027-03-31",           // YYYY-MM-DD，按主办方当地日期
+    "deadline_tz": "台北时间 23:59，邮戳为凭",
+    "status": "可投",                   // 可投 / 待确认
+    "pending_reason": "",               // 待确认时必填：含糊在哪
+    "eligibility": "不限国籍，须以中文写作",
+    "genres": ["小说", "散文"],          // 小说 / 散文 / 新诗 / 剧本 / 评论 / 其他
+    "length": "短篇小说 5000–10000 字；散文 3000–6000 字",
+    "script": "繁体",                   // 繁体 / 简体 / 繁简皆可 / 未说明
+    "submit": "网上",                   // 网上 / 邮寄 / 网上或邮寄
+    "prize": "小说首奖新台币 50 万",
+    "ai": "禁止",                       // 禁止 / 限制使用 / 未提及 / 允许
+    "essay_style": false,               // 命题作文或限时现场写作 = true
+    "essay_note": "",                   // essay_style 为 true 时写清楚是哪种
+    "notes": "",                        // 可选
+    "link": "https://..."
+  }],
+  "upcoming": [{ "name": "...", "expected": "2027-01 前后", "basis": "往届 1 月公布简章", "link": "https://..." }],
+  "excluded": [{ "name": "...", "reason": "限设籍" }],
+  "sources": [{ "url": "https://...", "title": "..." }]
+}
+```

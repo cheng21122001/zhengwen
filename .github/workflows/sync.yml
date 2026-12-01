@@ -1,0 +1,50 @@
+# 云端 routine 每月把新数据推到 claude/ 开头的分支（它不一定能直接推 main）。
+# 这里只从那个分支拿 data/contests.json 一个文件，格式检查通过才并进 main，
+# 再触发 publish 发布。不通过就失败，线上保留上一份数据。页面代码只认 main 上的。
+name: sync-data
+
+on:
+  push:
+    branches: ["claude/**"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 取数据、检查、并进 main
+        env:
+          BRANCH: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin "$BRANCH"
+          git show "origin/$BRANCH:data/contests.json" > /tmp/contests.json
+          node tools/check-data.mjs /tmp/contests.json
+          cp /tmp/contests.json data/contests.json
+          if git diff --quiet data/contests.json; then
+            echo "数据没变"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+            git add data/contests.json
+            git commit -m "数据：$(node -p "require('./data/contests.json').updated")"
+            git push origin main
+          fi
+          git push origin --delete "$BRANCH" || true
+          gh workflow run publish.yml --ref main

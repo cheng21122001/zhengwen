@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>征文</title>
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>征文</h1>
+  <p id="meta"></p>
+</header>
+
+<nav id="filters" aria-label="筛选">
+  <div class="row" data-key="region"><span class="label">地区</span></div>
+  <div class="row" data-key="genre"><span class="label">文类</span></div>
+  <div class="row" data-key="mark"><span class="label">标记</span></div>
+  <div class="row" data-key="opts"><span class="label">其他</span></div>
+</nav>
+
+<main>
+  <ol id="list"></ol>
+  <p id="empty" hidden></p>
+
+  <section id="upcoming" hidden>
+    <h2>下个月预计开征<span class="hint">推测，按往届时间</span></h2>
+    <ul></ul>
+  </section>
+
+  <section id="excluded" hidden>
+    <details>
+      <summary>查过但排除的</summary>
+      <ul></ul>
+    </details>
+  </section>
+
+  <section id="sources" hidden>
+    <details>
+      <summary>来源</summary>
+      <ul></ul>
+    </details>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
