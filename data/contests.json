@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-01",
   "month": "2026-12",
-  "summary": "本月共找到 3 个：可投 1 个，待确认 2 个。",
+  "summary": "本月共找到 2 个：可投 1 个，待确认 1 个。",
   "contests": [
     {
       "id": "taipei-literature-award-29",
@@ -23,27 +23,6 @@
       "essay_note": "",
       "notes": "小说、散文、现代诗须以「台北经验」为主题，内容要跟台北有关，题目自拟。须下载报名表和授权书，附身份证明影本，A4 打印一式 5 份，从新加坡寄挂号要预留邮程。每类限投一篇。",
       "link": "https://bhuntr.com/tw/competitions/wev52s051dq83o6n78"
-    },
-    {
-      "id": "hkust-literary-award-2026",
-      "name": "HKUST Literary Award 2026（科大文学奖）",
-      "organizer": "香港科技大学人文社会科学学院",
-      "region": "香港",
-      "deadline": "2026-12-31",
-      "deadline_tz": "香港时间午夜 12 时正",
-      "status": "待确认",
-      "pending_reason": "公告没有写参赛资格，没说是否只限科大学生或香港居民，需发邮件到 ustlitprize@ust.hk 问清楚再投",
-      "eligibility": "公告未写资格限制；每位作者只可参加一项",
-      "genres": ["小说", "散文", "新诗", "其他"],
-      "length": "小说 3000–15000 字；散文不少于 1500 字（不含非虚构和田野调查）；诗歌单首不少于 12 行，组诗不超过 5 首；AI 小说实验组 4000–15000 字",
-      "script": "未说明",
-      "submit": "网上",
-      "prize": "小说首奖港币 30000，优秀奖 10000×5；散文、诗歌首奖各 10000，优秀奖 5000×5；AI 实验组首奖 20000",
-      "ai": "限制使用",
-      "essay_style": false,
-      "essay_note": "",
-      "notes": "四组都不设题目。除 AI 小说实验组外，须在作品下方声明并签字无 AI 辅助，发现 AI 参与即取消资格。PDF 电邮投稿，主旨写「组别：《题目》」，另填报名问卷。",
-      "link": "https://shss.hkust.edu.hk/news/hkust-literary-award"
     },
     {
       "id": "agongdian-river-literature-award-20",
@@ -82,6 +61,7 @@
     }
   ],
   "excluded": [
+    { "name": "HKUST Literary Award 2026（科大文学奖）", "reason": "只收香港科技大学在读学生（高等研究院活动页写明「是次活动仅限香港科技大学在读学生参加」，人文学院公告页漏了这句）" },
     { "name": "2026/27 学年国际征文大赛（IUOTA）", "reason": "按名次比例发奖的作文赛（前 10% 都是金奖），体裁写的是记叙文、论述文，12 月 7 日截止" },
     { "name": "第四十五届全球华文学生文学奖", "reason": "只收高中、国中在学生" },
     { "name": "第三届台湾克苏鲁神话文学奖、第四届临渊斋短篇通俗小说奖", "reason": "10 月 31 日已截止" },
@@ -90,6 +70,7 @@
     { "name": "第二十五届文治杯大学生写作大赛（上海交通大学）", "reason": "据汇总页 12 月 31 日截止，但找不到征稿启事原文，无法核实是否收海外高校学生，暂不列入" }
   ],
   "sources": [
+    { "url": "https://ias.hkust.edu.hk/events/xianggangkejidaxue-chuangyixiezuowenxuejiang", "title": "科大高等研究院：香港科技大学创意写作文学奖" },
     { "url": "https://bhuntr.com/tw/competitions/wev52s051dq83o6n78", "title": "奖金猎人：第29届臺北文學獎" },
     { "url": "https://art.ltn.com.tw/article/breakingnews/5643304", "title": "自由艺文网：第29届台北文学奖开放征件" },
     { "url": "https://shss.hkust.edu.hk/news/hkust-literary-award", "title": "HKUST Literary Award" },

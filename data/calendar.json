@@ -228,24 +228,6 @@
       "link": "https://bhuntr.com/tw/competitions/2q3u11d9x1y49gd7mx"
     },
     {
-      "id": "hkust-literary-award",
-      "name": "HKUST Literary Award（科大文学奖）",
-      "organizer": "香港科技大学人文社会科学学院",
-      "region": "香港",
-      "open_month": 10,
-      "close_month": 12,
-      "window": "2026 届 10 月公布，12 月 31 日截止，电邮投稿",
-      "last_seen": 2026,
-      "status": "待确认",
-      "eligibility": "公告没写资格限制，需发邮件问",
-      "genres": ["小说", "散文", "新诗", "其他"],
-      "theme": "不限",
-      "script": "未说明",
-      "ai": "限制使用",
-      "essay_style": false,
-      "link": "https://shss.hkust.edu.hk/news/hkust-literary-award"
-    },
-    {
       "id": "taipei-literature-award",
       "name": "台北文学奖",
       "organizer": "台北市政府文化局",
