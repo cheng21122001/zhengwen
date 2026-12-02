@@ -6,7 +6,9 @@
       "id": "jingrenyuan",
       "name": "惊人院",
       "kind": "平台",
-      "genres": ["小说"],
+      "genres": [
+        "小说"
+      ],
       "taste": "社会派悬疑、都市脑洞",
       "length": "短篇 5000–8000 字；中篇 12000–30000 字；连载或单元剧每篇 5000–8000 字，不少于 8–12 章",
       "pay": "千字 100–200 元",
@@ -19,7 +21,9 @@
       "id": "netease-onstage",
       "name": "网易戏局 onStage",
       "kind": "平台",
-      "genres": ["小说"],
+      "genres": [
+        "小说"
+      ],
       "taste": "悬疑故事（犯罪、奇情）",
       "length": "短篇 20000–50000 字",
       "pay": "短篇千字不低于 150 元，长篇千字不低于 100 元",
@@ -32,7 +36,9 @@
       "id": "zhuomuniao",
       "name": "《啄木鸟》",
       "kind": "杂志",
-      "genres": ["小说"],
+      "genres": [
+        "小说"
+      ],
       "taste": "悬疑、刑侦",
       "length": "没写，短篇体量",
       "pay": "千字 80–300 元",
@@ -45,7 +51,11 @@
       "id": "jiaodong-wenxue",
       "name": "《胶东文学》",
       "kind": "杂志",
-      "genres": ["小说", "散文", "新诗"],
+      "genres": [
+        "小说",
+        "散文",
+        "新诗"
+      ],
       "taste": "纯文学，偏现实题材，启事写「关注现实，着眼当下，洞察人性」",
       "length": "中篇 2.3 万字左右；短篇 1 万字左右；小小说 2000 字以内",
       "pay": "千字 300 元起",
@@ -58,7 +68,11 @@
       "id": "zhongguo-qingnian-zuojiabao",
       "name": "《中国青年作家报》",
       "kind": "报纸",
-      "genres": ["小说", "散文", "新诗"],
+      "genres": [
+        "小说",
+        "散文",
+        "新诗"
+      ],
       "taste": "网友说按作者年龄分栏、竞争小，官网没写这条",
       "length": "官网没写，网友说不能太长",
       "pay": "网友说 100–300 元一篇",
@@ -71,7 +85,9 @@
       "id": "tianchi-xiaoxiaoshuo",
       "name": "《天池小小说》",
       "kind": "杂志",
-      "genres": ["小说"],
+      "genres": [
+        "小说"
+      ],
       "taste": "只发原创小小说",
       "length": "2000 字以内",
       "pay": "没查到",
@@ -84,7 +100,11 @@
       "id": "yanhe-xiabanyue",
       "name": "《延河》下半月刊",
       "kind": "杂志",
-      "genres": ["小说", "散文", "新诗"],
+      "genres": [
+        "小说",
+        "散文",
+        "新诗"
+      ],
       "taste": "按栏目分邮箱，「青年进行时」栏目收青年作者",
       "length": "没查到",
       "pay": "没查到",
@@ -92,6 +112,151 @@
       "verified": "只找到 2022 年的栏目设置，邮箱可能已经变了",
       "notes": "",
       "link": "https://www.sohu.com/a/505374676_121124742"
+    },
+    {
+      "id": "shanghai-wenxue",
+      "name": "《上海文学》",
+      "kind": "杂志",
+      "genres": [
+        "小说",
+        "散文",
+        "新诗"
+      ],
+      "taste": "顶级纯文学刊物，新人很难中，适合以后冲",
+      "length": "短篇不少于 4000 字，中篇建议 3 万字以内；不收小小说和长篇",
+      "pay": "没查到",
+      "submit": "shwxoffice@126.com；纸稿寄上海市巨鹿路 675 号《上海文学》编辑部 200040",
+      "verified": "转载网站和投稿汇总（几个来源一致），官方页面没打开",
+      "notes": "未在任何刊物或网上发表过，严禁一稿多投。编辑部电话 021-54670244。",
+      "link": "https://www.sohu.com/a/841102690_121123775"
+    },
+    {
+      "id": "renmin-wenxue",
+      "name": "《人民文学》",
+      "kind": "杂志",
+      "genres": [
+        "小说",
+        "散文",
+        "新诗"
+      ],
+      "taste": "顶级纯文学刊物，新人很难中，适合以后冲",
+      "length": "没查到",
+      "pay": "没查到",
+      "submit": "小说 rmwxxiaoshuo@126.com，诗歌 rmwxshige@126.com",
+      "verified": "转载网站和投稿汇总（几个来源一致），官方页面没打开",
+      "notes": "来稿一律不退，自留底稿。",
+      "link": "https://www.sohu.com/a/224286591_99948639"
+    },
+    {
+      "id": "shouhuo",
+      "name": "《收获》",
+      "kind": "杂志",
+      "genres": [
+        "小说",
+        "散文"
+      ],
+      "taste": "顶级纯文学刊物，新人很难中，适合以后冲；以中长篇为主",
+      "length": "没查到",
+      "pay": "没查到",
+      "submit": "网上有两个说法：shouhuo@vip.sina.com，或在收获官网投稿；纸稿寄上海市巨鹿路 675 号",
+      "verified": "来源说法不一致，可能已经变，投前要核对",
+      "notes": "",
+      "link": "https://zhuanlan.zhihu.com/p/716320897"
+    },
+    {
+      "id": "shiyue",
+      "name": "《十月》",
+      "kind": "杂志",
+      "genres": [
+        "小说",
+        "散文"
+      ],
+      "taste": "顶级纯文学刊物，新人很难中，适合以后冲",
+      "length": "没查到",
+      "pay": "没查到",
+      "submit": "网上有两个说法：shiyue@octobermagazine.com.cn 或 shiyuetougao@sina.com",
+      "verified": "来源说法不一致，可能已经变，投前要核对",
+      "notes": "旧启事说邮件主题要注明所在省份或「海外」，否则会被当垃圾邮件。",
+      "link": "https://zhuanlan.zhihu.com/p/716320897"
+    },
+    {
+      "id": "huacheng",
+      "name": "《花城》",
+      "kind": "杂志",
+      "genres": [
+        "小说"
+      ],
+      "taste": "顶级纯文学刊物，新人很难中，适合以后冲；偏先锋",
+      "length": "短篇 2 万字以下；中篇 2–8 万字",
+      "pay": "没查到",
+      "submit": "短篇 huachengchufa@163.com，中篇 huachengzpxs@163.com，「花城关注」栏目 huachengfocus@163.com",
+      "verified": "转载网站和投稿汇总（几个来源一致），官方页面没打开",
+      "notes": "",
+      "link": "https://www.sohu.com/a/224286591_99948639"
+    },
+    {
+      "id": "zhongshan",
+      "name": "《钟山》",
+      "kind": "杂志",
+      "genres": [
+        "小说",
+        "散文"
+      ],
+      "taste": "顶级纯文学刊物，新人很难中，适合以后冲",
+      "length": "没查到",
+      "pay": "没查到",
+      "submit": "zhongshanzazhi@126.com",
+      "verified": "只有投稿汇总里列了邮箱，官方页面没打开",
+      "notes": "",
+      "link": "https://www.zdushi.com/news/show_4456831.html"
+    },
+    {
+      "id": "xiaoshuojie",
+      "name": "《小说界》",
+      "kind": "杂志",
+      "genres": [
+        "小说"
+      ],
+      "taste": "上海的老牌小说刊物，只收短篇",
+      "length": "原创短篇 5000–10000 字",
+      "pay": "没查到",
+      "submit": "fictionworld123@163.com",
+      "verified": "转载网站和投稿汇总（几个来源一致），官方页面没打开",
+      "notes": "三个月没回音可自行处理。",
+      "link": "https://zhuanlan.zhihu.com/p/553990543"
+    },
+    {
+      "id": "mengya",
+      "name": "《萌芽》",
+      "kind": "杂志",
+      "genres": [
+        "小说",
+        "散文",
+        "新诗"
+      ],
+      "taste": "面向青年作者的纯文学刊物，比上面几本容易进",
+      "length": "没查到",
+      "pay": "没查到",
+      "submit": "mengya@mengya.com，邮件主题注明稿件类别（小说、散文、诗歌等）",
+      "verified": "搜索结果引的是萌芽官网投稿页，但官方页面没打开（打不开）",
+      "notes": "三个月没收到采用通知可以改投。",
+      "link": "http://www.mengya.com/contribution/"
+    },
+    {
+      "id": "qingnian-wenxue",
+      "name": "《青年文学》",
+      "kind": "杂志",
+      "genres": [
+        "小说",
+        "散文"
+      ],
+      "taste": "主要发 45 岁以下作者，偏青年写作",
+      "length": "小说 4 万字以内",
+      "pay": "没查到",
+      "submit": "qingnianwenxue1981@qq.com",
+      "verified": "只有一篇十几年前的文章给了邮箱，可能已经变",
+      "notes": "",
+      "link": "https://zhuanlan.zhihu.com/p/714840361"
     }
   ]
 }
