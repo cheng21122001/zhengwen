@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-01",
   "month": "2026-12",
-  "summary": "本月共找到 2 个：可投 1 个，待确认 1 个。",
+  "summary": "本月共找到 3 个：可投 2 个，待确认 1 个。",
   "contests": [
     {
       "id": "taipei-literature-award-29",
@@ -44,6 +44,27 @@
       "essay_note": "限定主题：必须写大高雄的人、事、物、地、景",
       "notes": "电子档（报名表、Word 稿、近 6 个月照片）寄 kca74800837@gmail.com，另须邮寄 A4 纸本一份。得奖者须本人或代理人出席颁奖，否则视同放弃。",
       "link": "https://bhuntr.com/tw/competitions/1ljnfbqrv36cko1fvz"
+    },
+    {
+      "id": "huayan-cup-micro-essay-2",
+      "name": "第二届「华燕杯」世界微散文有奖征文大赛",
+      "organizer": "世界华文微型小说研究会、世界华文微型小说研究会美国分会",
+      "region": "其他",
+      "deadline": "2027-02-18",
+      "deadline_tz": "以电子邮件发送时间为准，启事没写时区",
+      "status": "可投",
+      "pending_reason": "",
+      "eligibility": "面向全球华文写作者，不受年龄、职业和所在国家或地区限制，启事点名欢迎留学生。作品须本人中文原创、未在任何地方公开发表（含公众号、自媒体）",
+      "genres": ["散文"],
+      "length": "每人限投一篇，800–1500 字为宜，上限 2000 字（含标点）",
+      "script": "未说明",
+      "submit": "网上",
+      "prize": "特等奖人民币 5000 元×1，一等奖 3000×2，二等奖 1000×5，三等奖 500×10，另有优秀奖；获奖和入围作品收进文集《我们的移民故事》",
+      "ai": "禁止",
+      "essay_style": false,
+      "essay_note": "",
+      "notes": "主题必须是「移民故事」，留学、乡愁、文化碰撞、身份认同、家庭等都算。海外投稿发 2027huayan@gmail.com（国内邮箱是另一个，别发错）。Word 附件，题目下一行写作者名，名字后括号注明国籍；邮件主题「华燕杯参赛（原创）＋作品题目＋作者姓名＋所在国家或地区」；文末附真实姓名、笔名、国家、地址、电话、微信、邮箱，另附 200 字内简介。不收报名费。入围作品主办方可公益使用，原则上不付稿酬。",
+      "link": "https://worldhorizon.cn/archives/67397"
     }
   ],
   "upcoming": [
@@ -78,6 +99,7 @@
     { "url": "https://bhuntr.com/tw/competitions/6q21noatcalgatvnm2", "title": "奖金猎人：2026/27 學年國際徵文大賽" },
     { "url": "https://www.literary.arts.cuhk.edu.hk/details", "title": "新纪元全球华文青年文学奖 征稿细则（第七届）" },
     { "url": "https://www.bookcouncil.sg/awards/slp-2026-zh", "title": "新加坡文学奖 2026" },
-    { "url": "https://chinesechamber.org.my/wp-content/uploads/2026/03/%E7%AC%AC19%E5%B1%8A%E9%A9%AC%E5%8D%8E%E6%96%87%E5%AD%A6%E5%A5%96-%E7%AE%80%E7%AB%A0.pdf", "title": "第19届马华文学奖简章" }
+    { "url": "https://chinesechamber.org.my/wp-content/uploads/2026/03/%E7%AC%AC19%E5%B1%8A%E9%A9%AC%E5%8D%8E%E6%96%87%E5%AD%A6%E5%A5%96-%E7%AE%80%E7%AB%A0.pdf", "title": "第19届马华文学奖简章" },
+    { "url": "https://worldhorizon.cn/archives/67397", "title": "华闻时空：第二届「华燕杯」世界微散文有奖征文大赛启事" }
   ]
 }
