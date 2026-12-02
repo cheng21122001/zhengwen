@@ -1,0 +1,97 @@
+{
+  "updated": "2026-12-02",
+  "note": "常年收稿的刊物和平台，没有截止日，写好就能投。投之前先读一两期，看风格对不对。大陆刊物稿费一般打国内银行卡。",
+  "items": [
+    {
+      "id": "jingrenyuan",
+      "name": "惊人院",
+      "kind": "平台",
+      "genres": ["小说"],
+      "taste": "社会派悬疑、都市脑洞",
+      "length": "短篇 5000–8000 字；中篇 12000–30000 字；连载或单元剧每篇 5000–8000 字，不少于 8–12 章",
+      "pay": "千字 100–200 元",
+      "submit": "jingrenyuan@126.com",
+      "verified": "第三方汇总（豆瓣悬疑投稿指南，2026-03 更新），官方启事没打开",
+      "notes": "",
+      "link": "https://www.douban.com/note/867450340/"
+    },
+    {
+      "id": "netease-onstage",
+      "name": "网易戏局 onStage",
+      "kind": "平台",
+      "genres": ["小说"],
+      "taste": "悬疑故事（犯罪、奇情）",
+      "length": "短篇 20000–50000 字",
+      "pay": "短篇千字不低于 150 元，长篇千字不低于 100 元",
+      "submit": "onstage@vip.163.com",
+      "verified": "第三方汇总（豆瓣悬疑投稿指南，2026-03 更新），官方启事没打开",
+      "notes": "",
+      "link": "https://www.douban.com/note/867450340/"
+    },
+    {
+      "id": "zhuomuniao",
+      "name": "《啄木鸟》",
+      "kind": "杂志",
+      "genres": ["小说"],
+      "taste": "悬疑、刑侦",
+      "length": "没写，短篇体量",
+      "pay": "千字 80–300 元",
+      "submit": "zhuomuniaozazhi@163.com",
+      "verified": "第三方汇总（豆瓣悬疑投稿指南，2026-03 更新），官方启事没打开",
+      "notes": "",
+      "link": "https://www.douban.com/note/867450340/"
+    },
+    {
+      "id": "jiaodong-wenxue",
+      "name": "《胶东文学》",
+      "kind": "杂志",
+      "genres": ["小说", "散文", "新诗"],
+      "taste": "纯文学，偏现实题材，启事写「关注现实，着眼当下，洞察人性」",
+      "length": "中篇 2.3 万字左右；短篇 1 万字左右；小小说 2000 字以内",
+      "pay": "千字 300 元起",
+      "submit": "小说 jdwxxiaoshuo@126.com，散文 jdwxsanwen@126.com，诗歌 jdwxshige@126.com",
+      "verified": "官方征稿启事（中国作家网，2025-03）",
+      "notes": "邮件标题「栏目（体裁）：题目、作者、字数」，正文贴全文并附 Word。文末附笔名、真名、电话、身份证号、银行账号和开户行、地址、文学简历。三个月没回音可改投。",
+      "link": "https://www.chinawriter.com.cn/n1/2025/0311/c403988-40436720.html"
+    },
+    {
+      "id": "zhongguo-qingnian-zuojiabao",
+      "name": "《中国青年作家报》",
+      "kind": "报纸",
+      "genres": ["小说", "散文", "新诗"],
+      "taste": "网友说按作者年龄分栏、竞争小，官网没写这条",
+      "length": "官网没写，网友说不能太长",
+      "pay": "网友说 100–300 元一篇",
+      "submit": "zgqnzjb@cyd.cn",
+      "verified": "邮箱出自官网 2024-09 页面；栏目、字数、稿费是网友说的",
+      "notes": "标题后注明体裁，正文直接贴在邮件里，不要只发附件。三个月没收到通知可自行处理。",
+      "link": "https://qnzj.cyol.com/html/2024-09/03/nw.D110000qnzjb_20240903_4-02.htm"
+    },
+    {
+      "id": "tianchi-xiaoxiaoshuo",
+      "name": "《天池小小说》",
+      "kind": "杂志",
+      "genres": ["小说"],
+      "taste": "只发原创小小说",
+      "length": "2000 字以内",
+      "pay": "没查到",
+      "submit": "ybtianchi@163.com",
+      "verified": "第三方网站列的，官方页面没打开",
+      "notes": "",
+      "link": "https://zhuanlan.zhihu.com/p/527074212"
+    },
+    {
+      "id": "yanhe-xiabanyue",
+      "name": "《延河》下半月刊",
+      "kind": "杂志",
+      "genres": ["小说", "散文", "新诗"],
+      "taste": "按栏目分邮箱，「青年进行时」栏目收青年作者",
+      "length": "没查到",
+      "pay": "没查到",
+      "submit": "小说潮栏目 yanhexbyxs@163.com，青年进行时 yanhexbyqn@163.com",
+      "verified": "只找到 2022 年的栏目设置，邮箱可能已经变了",
+      "notes": "",
+      "link": "https://www.sohu.com/a/505374676_121124742"
+    }
+  ]
+}

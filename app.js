@@ -14,6 +14,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 
 let data = null;
 let cal = { items: [] };
+let jr = { items: [] };
 let view = load("zhengwen-view", "now");
 let marks = load(MARK_KEY, {});
 let filters = Object.assign({ region: "全部", genre: "全部", mark: "全部", hideNo: true, showPast: false }, load(FILTER_KEY, {}));
@@ -49,6 +50,10 @@ async function init() {
     const r = await fetch("data/calendar.json", { cache: "no-cache" });
     if (r.ok) cal = await r.json();
   } catch { /* 年历读不到就只显示本月 */ }
+  try {
+    const r = await fetch("data/journals.json", { cache: "no-cache" });
+    if (r.ok) jr = await r.json();
+  } catch { /* 刊物读不到就空着 */ }
   data.contests.forEach(c => { c._left = daysLeft(c.deadline); });
   data.contests.sort((a, b) => a.deadline.localeCompare(b.deadline) || a.name.localeCompare(b.name));
   renderViews();
@@ -66,8 +71,8 @@ function renderViews() {
 }
 
 function renderFilters() {
-  const pool = view === "year" ? cal.items : data.contests;
-  const regions = [...new Set(pool.map(c => c.region))];
+  const pool = view === "year" ? cal.items : view === "journals" ? jr.items : data.contests;
+  const regions = [...new Set(pool.map(c => c.region).filter(Boolean))];
   const genres = [...new Set(pool.flatMap(c => c.genres))];
   const rows = {
     region: ["全部", ...regions],
@@ -112,6 +117,7 @@ function visible(c) {
 
 function render() {
   if (view === "year") return renderYear();
+  if (view === "journals") return renderJournals();
   const all = data.contests;
   const live = all.filter(c => c._left >= 0);
   const soon = live.filter(c => c._left <= SOON_DAYS).length;
@@ -274,6 +280,69 @@ function yearCard(c, now, i) {
     </button>
     <div class="body"><div><div class="body-in">
       <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+    </div></div></div>
+  </li>`;
+}
+
+/* ---------- 常年收稿 ---------- */
+
+function renderJournals() {
+  const items = jr.items.filter(c => {
+    const m = marks["j:" + c.id] || "";
+    if (filters.genre !== "全部" && !c.genres.includes(filters.genre)) return false;
+    if (filters.hideNo && m === "不投" && filters.mark !== "不投") return false;
+    if (filters.mark === "未标记" && m) return false;
+    if (MARKS.includes(filters.mark) && m !== filters.mark) return false;
+    return true;
+  });
+  $("#meta").innerHTML = `常年收稿 <span class="n">${jr.items.length}</span> 家 · 没有截止日，写好就能投` + (jr.updated ? ` · ${jr.updated} 整理` : "");
+
+  const list = $("#list");
+  list.innerHTML = (jr.note ? `<li class="month"><span>${esc(jr.note)}</span></li>` : "") + items.map((c, i) => journalCard(c, i)).join("");
+  const empty = $("#empty");
+  empty.hidden = items.length > 0;
+  empty.textContent = jr.items.length ? "这组筛选下没有刊物。" : "还没有刊物数据。";
+
+  list.querySelectorAll(".head").forEach(h => h.onclick = () => {
+    const id = h.closest(".item").dataset.id;
+    open.has(id) ? open.delete(id) : open.add(id);
+    h.closest(".item").classList.toggle("open");
+    h.setAttribute("aria-expanded", open.has(id));
+  });
+  list.querySelectorAll(".marks .chip").forEach(b => b.onclick = () => {
+    const id = b.closest(".item").dataset.id;
+    marks[id] === b.textContent ? delete marks[id] : (marks[id] = b.textContent);
+    save(MARK_KEY, marks);
+    render();
+  });
+}
+
+function journalCard(c, i) {
+  const id = "j:" + c.id;
+  const m = marks[id] || "";
+  const tags = [];
+  if (/第三方|没打开|网友|可能已经变/.test(c.verified)) tags.push(`<span class="tag">未核实</span>`);
+  if (m) tags.push(`<span class="tag">${esc(m)}</span>`);
+  const rows = [
+    ["偏好", esc(c.taste)],
+    ["字数", esc(c.length)],
+    ["稿费", esc(c.pay)],
+    ["投稿", esc(c.submit)],
+    ["核实", esc(c.verified)],
+    c.notes ? ["备注", esc(c.notes)] : null,
+    ["链接", `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.link)}</a>`]
+  ].filter(Boolean);
+  return `<li class="item${open.has(id) ? " open" : ""}${m === "不投" ? " dim" : ""}" data-id="${esc(id)}" style="--i:${Math.min(i, 12)}">
+    <button class="head" aria-expanded="${open.has(id)}">
+      <span class="date"><span class="md span">${esc(c.kind)}</span></span>
+      <span>
+        <span class="name">${esc(c.name)}<span class="tags">${tags.join("")}</span></span>
+        <span class="line">${esc(c.taste)} · ${esc(c.genres.join("、"))}</span>
+      </span>
+    </button>
+    <div class="body"><div><div class="body-in">
+      <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+      <div class="marks">${MARKS.map(x => `<button class="chip" aria-pressed="${m === x}">${x}</button>`).join("")}</div>
     </div></div></div>
   </li>`;
 }

@@ -60,3 +60,9 @@
   "sources": [{ "url": "https://...", "title": "..." }]
 }
 ```
+
+## data/journals.json（常年收稿）
+
+没有截止日的刊物和平台，页面上是「常年收稿」视图。手动维护，月度任务不动它。
+字段：`id` `name` `kind`（杂志/报纸/平台）`genres` `taste`（偏好）`length` `pay` `submit`（投稿邮箱）`verified`（信息出处和核实程度，写了「第三方」「没打开」「网友」「可能已经变」会显示「未核实」标签）`notes`（可选）`link`。
+标记按 `j:` 加 id 存在 localStorage。

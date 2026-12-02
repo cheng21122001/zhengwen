@@ -74,7 +74,12 @@ body[data-view="year"] .row[data-key="mark"],
 body[data-view="year"] .row[data-key="opts"],
 body[data-view="year"] #upcoming,
 body[data-view="year"] #excluded,
-body[data-view="year"] #sources { display: none; }
+body[data-view="year"] #sources,
+body[data-view="journals"] .row[data-key="region"],
+body[data-view="journals"] #upcoming,
+body[data-view="journals"] #excluded,
+body[data-view="journals"] #sources { display: none; }
+body[data-view="journals"] .month { font-family: var(--sans); font-weight: 400; font-size: 12px; line-height: 1.6; border-color: var(--line); }
 
 /* 全年视图的月份分组 */
 .month {
