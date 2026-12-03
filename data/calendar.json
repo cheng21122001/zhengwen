@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-03",
   "note": "每年固定举办、你有资格或可能有资格投的比赛。月份按往届推算，当届以官方公告为准。",
   "items": [
     {
@@ -13,7 +13,9 @@
       "last_seen": 2026,
       "status": "待确认",
       "eligibility": "国籍不限；非高雄设籍或就读者须写大高雄。大专组是否收台湾以外学校的学生没写",
-      "genres": ["散文"],
+      "genres": [
+        "散文"
+      ],
       "theme": "必须写大高雄",
       "script": "未说明",
       "ai": "禁止",
@@ -31,7 +33,9 @@
       "last_seen": 2024,
       "status": "待确认",
       "eligibility": "平台征文，海外作者能否签约、领奖未核实",
-      "genres": ["小说"],
+      "genres": [
+        "小说"
+      ],
       "theme": "不限，分悬疑、女性等组别",
       "script": "简体",
       "ai": "未提及",
@@ -50,7 +54,11 @@
       "last_seen": 2022,
       "status": "可投",
       "eligibility": "简章写不限国籍、不限主题",
-      "genres": ["小说", "散文", "新诗"],
+      "genres": [
+        "小说",
+        "散文",
+        "新诗"
+      ],
       "theme": "不限",
       "script": "繁体",
       "ai": "未提及",
@@ -69,7 +77,11 @@
       "last_seen": 2026,
       "status": "可投",
       "eligibility": "以正体中文创作皆可，国籍、居住地不限，海外民众可参加",
-      "genres": ["小说", "散文", "新诗"],
+      "genres": [
+        "小说",
+        "散文",
+        "新诗"
+      ],
       "theme": "未核对",
       "script": "繁体",
       "ai": "未提及",
@@ -87,7 +99,12 @@
       "last_seen": 2026,
       "status": "可投",
       "eligibility": "不限国籍、不限题材，须以繁体中文书写",
-      "genres": ["小说", "散文", "新诗", "其他"],
+      "genres": [
+        "小说",
+        "散文",
+        "新诗",
+        "其他"
+      ],
       "theme": "不限",
       "script": "繁体",
       "ai": "禁止",
@@ -106,7 +123,12 @@
       "last_seen": 2026,
       "status": "可投",
       "eligibility": "海内外不限国籍、地域，以华文书写皆可",
-      "genres": ["小说", "散文", "新诗", "其他"],
+      "genres": [
+        "小说",
+        "散文",
+        "新诗",
+        "其他"
+      ],
       "theme": "历史小说、人间佛教散文、禅诗",
       "script": "繁体",
       "ai": "禁止",
@@ -125,7 +147,11 @@
       "last_seen": 2026,
       "status": "待确认",
       "eligibility": "本届资格条款没核对到原文",
-      "genres": ["小说", "散文", "新诗"],
+      "genres": [
+        "小说",
+        "散文",
+        "新诗"
+      ],
       "theme": "不限",
       "script": "未说明",
       "ai": "禁止",
@@ -144,7 +170,11 @@
       "last_seen": 2026,
       "status": "可投",
       "eligibility": "除人间副刊同仁外，海内外各地华人均可参加",
-      "genres": ["小说", "散文", "新诗"],
+      "genres": [
+        "小说",
+        "散文",
+        "新诗"
+      ],
       "theme": "短篇小说、新诗不限；家族故事组限写家族",
       "script": "未说明",
       "ai": "未提及",
@@ -163,7 +193,11 @@
       "last_seen": 2026,
       "status": "可投",
       "eligibility": "不限国籍、居住地，须以繁体中文创作",
-      "genres": ["小说", "散文", "新诗"],
+      "genres": [
+        "小说",
+        "散文",
+        "新诗"
+      ],
       "theme": "未核对",
       "script": "繁体",
       "ai": "未提及",
@@ -181,7 +215,9 @@
       "last_seen": 2026,
       "status": "可投",
       "eligibility": "所有华文创作者，不限年龄、地区、国籍",
-      "genres": ["小说"],
+      "genres": [
+        "小说"
+      ],
       "theme": "分类型组别，含奇幻",
       "script": "繁体",
       "ai": "未提及",
@@ -200,7 +236,9 @@
       "last_seen": 2026,
       "status": "可投",
       "eligibility": "任何创作者皆可参加；台澎金马以外的作者拿不到实体奖品",
-      "genres": ["小说"],
+      "genres": [
+        "小说"
+      ],
       "theme": "台湾克苏鲁神话，故事尽量发生在台湾、结合台湾本土文化",
       "script": "繁体",
       "ai": "未提及",
@@ -219,7 +257,9 @@
       "last_seen": 2026,
       "status": "可投",
       "eligibility": "不限地区；台澎金马以外的作者拿不到奖品",
-      "genres": ["小说"],
+      "genres": [
+        "小说"
+      ],
       "theme": "类型小说（奇幻、科幻、悬疑、推理、恐怖等），婉拒纯文学",
       "script": "繁体",
       "ai": "未提及",
@@ -238,7 +278,12 @@
       "last_seen": 2026,
       "status": "可投",
       "eligibility": "无国籍、居住地限制，海外民众可参加，须以中文创作",
-      "genres": ["小说", "散文", "新诗", "剧本"],
+      "genres": [
+        "小说",
+        "散文",
+        "新诗",
+        "剧本"
+      ],
       "theme": "小说、散文、现代诗写「台北经验」",
       "script": "未说明",
       "ai": "禁止",
@@ -256,13 +301,152 @@
       "last_seen": 2020,
       "status": "可投",
       "eligibility": "全球大专院校全日制本科生（不含研究生），你符合",
-      "genres": ["小说", "散文", "其他"],
+      "genres": [
+        "小说",
+        "散文",
+        "其他"
+      ],
       "theme": "不限",
       "script": "繁简皆可",
       "ai": "未提及",
       "essay_style": false,
       "notes": "散文 8000 字内、短篇小说 2 万字内，冠军港币 25000。新一届消息看 facebook.com/literaryaward",
       "link": "https://www.literary.arts.cuhk.edu.hk/"
+    },
+    {
+      "id": "bridport-prize",
+      "name": "Bridport Prize（短篇小说 / 闪小说 / 诗）",
+      "organizer": "Bridport Prize（英国）",
+      "region": "国际",
+      "open_month": null,
+      "close_month": 5,
+      "window": "2027 届 5 月 31 日截止",
+      "last_seen": 2027,
+      "eligibility": "全球 16 岁以上",
+      "genres": [
+        "小说",
+        "新诗"
+      ],
+      "theme": "不限",
+      "fee": "短篇 15 英镑",
+      "ai": "未提及",
+      "link": "https://bridportprize.org.uk/the-competition/short-story/",
+      "lang": "英文",
+      "script": "英文",
+      "status": "可投",
+      "essay_style": false
+    },
+    {
+      "id": "aesthetica-cwa",
+      "name": "Aesthetica Creative Writing Award",
+      "organizer": "Aesthetica Magazine（英国）",
+      "region": "国际",
+      "open_month": 12,
+      "close_month": 8,
+      "window": "2027 届 2026 年 12 月 1 日至 2027 年 8 月 31 日",
+      "last_seen": 2027,
+      "eligibility": "国际比赛，没写国籍年龄限制",
+      "genres": [
+        "小说",
+        "新诗"
+      ],
+      "theme": "不限",
+      "fee": "小说 18 英镑",
+      "ai": "未提及",
+      "link": "https://www.aestheticamagazine.com/creative-writing-award/",
+      "lang": "英文",
+      "script": "英文",
+      "status": "可投",
+      "essay_style": false
+    },
+    {
+      "id": "masters-review-winter",
+      "name": "The Masters Review Winter Short Story Award for New Writers",
+      "organizer": "The Masters Review（美国）",
+      "region": "国际",
+      "open_month": 12,
+      "close_month": 1,
+      "window": "2027 届 2026 年 12 月 1 日至 2027 年 1 月 31 日",
+      "last_seen": 2027,
+      "eligibility": "新人（没在大出版社出过个人整本书），接受国际投稿",
+      "genres": [
+        "小说",
+        "散文"
+      ],
+      "theme": "不限",
+      "fee": "20 美元",
+      "ai": "禁止",
+      "link": "https://mastersreview.com/winter-short-story-award-for-new-writers/",
+      "lang": "英文",
+      "script": "英文",
+      "status": "可投",
+      "essay_style": false
+    },
+    {
+      "id": "next-gen-short-story-awards",
+      "name": "Next Generation Short Story Awards",
+      "organizer": "Next Generation Indie Book Awards（美国）",
+      "region": "国际",
+      "open_month": null,
+      "close_month": 1,
+      "window": "2027 届 1 月 28 日截止",
+      "last_seen": 2027,
+      "eligibility": "全球作者，英文",
+      "genres": [
+        "小说"
+      ],
+      "theme": "30 多个分类，有恐怖类",
+      "fee": "25 美元",
+      "ai": "未提及",
+      "link": "https://www.shortstoryawards.com/",
+      "lang": "英文",
+      "script": "英文",
+      "status": "可投",
+      "essay_style": false
+    },
+    {
+      "id": "desperate-literature-prize",
+      "name": "Desperate Literature Short Fiction Prize",
+      "organizer": "Desperate Literature（马德里书店）",
+      "region": "国际",
+      "open_month": null,
+      "close_month": 4,
+      "window": "2026 届 4 月 30 日截止（欧洲中部夏令时）",
+      "last_seen": 2026,
+      "eligibility": "18 岁以上，不限国籍",
+      "genres": [
+        "小说"
+      ],
+      "theme": "不限，2000 词以内，须未发表",
+      "fee": "20 欧元",
+      "ai": "禁止",
+      "link": "https://www.desperateliterature.com/prize",
+      "lang": "英文",
+      "script": "英文",
+      "status": "可投",
+      "essay_style": false
+    },
+    {
+      "id": "writers-college-short-story",
+      "name": "The Writers' College Short Story Competition",
+      "organizer": "The Writers' College（新西兰）",
+      "region": "国际",
+      "open_month": 2,
+      "close_month": 9,
+      "window": "2026 届 5 月 31 日前免费早鸟，9 月 30 日截止",
+      "last_seen": 2026,
+      "eligibility": "16 岁以上新手作者，不限国家；靠写作谋生过的不能投",
+      "genres": [
+        "小说"
+      ],
+      "theme": "每年指定主题（2026 年是 The End of the Line）",
+      "fee": "早鸟免费，之后约 8 英镑",
+      "ai": "禁止",
+      "link": "https://www.thewriterscollege.com/the-writers-college-annual-short-story-competition/",
+      "lang": "英文",
+      "script": "英文",
+      "status": "可投",
+      "essay_style": false
     }
   ]
 }

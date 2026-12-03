@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-03",
   "month": "2026-12",
-  "summary": "本月共找到 3 个：可投 2 个，待确认 1 个。",
+  "summary": "本月共找到 9 个：可投 8 个，待确认 1 个（其中英文比赛 6 个）。",
   "contests": [
     {
       "id": "taipei-literature-award-29",
@@ -13,7 +13,13 @@
       "status": "可投",
       "pending_reason": "",
       "eligibility": "竞赛类与年金类都写明无国籍、居住地限制，海外民众可参加，须以中文创作。作品须未公开发表、未得奖、不得一稿多投",
-      "genres": ["小说", "散文", "新诗", "剧本", "其他"],
+      "genres": [
+        "小说",
+        "散文",
+        "新诗",
+        "剧本",
+        "其他"
+      ],
       "length": "小说 8000–12000 字；散文 2500–4000 字；现代诗 30 行内；古典诗限律诗组诗（4 首一组）；舞台剧本演出长度不少于 60 分钟；另有文学年金（提一年写作计划）",
       "script": "未说明",
       "submit": "邮寄",
@@ -25,6 +31,54 @@
       "link": "https://bhuntr.com/tw/competitions/wev52s051dq83o6n78"
     },
     {
+      "id": "nyc-midnight-ssc-2027",
+      "name": "NYC Midnight Short Story Challenge 2027",
+      "organizer": "NYC Midnight（美国）",
+      "region": "国际",
+      "deadline": "2027-01-22",
+      "deadline_tz": "纽约时间，报名截止 1 月 22 日晚（页面两处写法不一致，一处 22:00 一处 23:59）",
+      "status": "可投",
+      "eligibility": "主页写面向全球作者；正式规则 PDF 没读",
+      "genres": [
+        "小说"
+      ],
+      "length": "淘汰赛共四轮，每轮现发类型、主题、角色，第一轮 8 天写 2000 词内，之后越来越短，最后一轮 24 小时 1250 词",
+      "prize": "冠军 8500 美元",
+      "fee": "72 美元",
+      "ai": "禁止",
+      "lang": "英文",
+      "script": "英文",
+      "submit": "网上",
+      "essay_style": true,
+      "essay_note": "限时命题赛：报名截止后才发题，按规定类型和主题在几天内写完",
+      "notes": "",
+      "link": "https://www.nycmidnight.com/ssc"
+    },
+    {
+      "id": "next-gen-short-story-awards-2027",
+      "name": "2027 Next Generation Short Story Awards",
+      "organizer": "Next Generation Indie Book Awards / Independent Book Publishing Professionals Group（美国）",
+      "region": "国际",
+      "deadline": "2027-01-28",
+      "deadline_tz": "主办方未写时区，按美国时间算，早点交",
+      "status": "可投",
+      "eligibility": "全球作者都能投，只收英文",
+      "genres": [
+        "小说"
+      ],
+      "length": "短篇小说，30 多个分类，其中有 Horror/Scary Stories/Paranormal 恐怖类",
+      "prize": "总冠军 500 美元，各分类冠军 75 美元，入选数字合集",
+      "fee": "第一个分类 25 美元，同一篇多投一个分类加 20 美元",
+      "ai": "未提及",
+      "notes": "字数上限首页没写，搜索结果说 5000 词，报名前看 FAQ 确认",
+      "link": "https://www.shortstoryawards.com/",
+      "lang": "英文",
+      "script": "英文",
+      "submit": "网上",
+      "essay_style": false,
+      "essay_note": ""
+    },
+    {
       "id": "agongdian-river-literature-award-20",
       "name": "2027 第二十届阿公店溪文学奖",
       "organizer": "高雄市冈山大专青年协会、高雄市政府文化局",
@@ -34,7 +88,9 @@
       "status": "待确认",
       "pending_reason": "奖金猎人标国籍不限，简章写非高雄设籍或就读者须以大高雄为主题，但没说大专组是否接受台湾以外学校的学生",
       "eligibility": "分国小、国中、高中、大专四组；设籍或就读高雄可直接参加，其他人作品须写大高雄",
-      "genres": ["散文"],
+      "genres": [
+        "散文"
+      ],
       "length": "大专组散文 4000 字以内（另有台语散文 4000 字内）",
       "script": "未说明",
       "submit": "网上或邮寄",
@@ -46,6 +102,55 @@
       "link": "https://bhuntr.com/tw/competitions/1ljnfbqrv36cko1fvz"
     },
     {
+      "id": "masters-review-winter-2027",
+      "name": "The Masters Review Winter Short Story Award for New Writers",
+      "organizer": "The Masters Review（美国文学刊物）",
+      "region": "国际",
+      "deadline": "2027-01-31",
+      "deadline_tz": "美国太平洋时间 23:59",
+      "status": "可投",
+      "eligibility": "只收新人：没在大出版社出过或签过个人整本书的都能投；接受国际投稿，作品主要用英文写",
+      "genres": [
+        "小说",
+        "散文"
+      ],
+      "length": "小说或叙事非虚构，6000 词以内，须未发表（个人博客、社交媒体发过也算发表）",
+      "prize": "一等 3000 美元，二等 300，三等 200；网上刊登，六家文学经纪公司会读",
+      "fee": "20 美元一篇",
+      "ai": "禁止",
+      "notes": "AI 生成或辅助的直接取消资格，连用 AI 翻译也不行；不收译作",
+      "link": "https://mastersreview.com/winter-short-story-award-for-new-writers/",
+      "lang": "英文",
+      "script": "英文",
+      "submit": "网上",
+      "essay_style": false,
+      "essay_note": ""
+    },
+    {
+      "id": "on-the-premises-48",
+      "name": "On the Premises 第 48 期短篇小说比赛「Games People Play」",
+      "organizer": "On the Premises（网络小说刊物）",
+      "region": "国际",
+      "deadline": "2027-02-12",
+      "deadline_tz": "美国东部时间 23:59",
+      "status": "可投",
+      "eligibility": "页面没写国籍、地区、年龄限制，只要求英文",
+      "genres": [
+        "小说"
+      ],
+      "length": "1000–5000 词，题目是 Games People Play（人们玩的游戏）",
+      "prize": "一等 250 美元，二等 200，三等 150，荣誉奖 75",
+      "fee": "免费",
+      "ai": "限制使用",
+      "notes": "不收过分血腥恶心的恐怖（over-the-top grossout horror），心理恐怖可以；可以用 AI 查资料，不能让软件写正文。是否接受已发表作品没查到，详细规则页没读",
+      "link": "https://onthepremises.com/current-contest/",
+      "lang": "英文",
+      "script": "英文",
+      "submit": "网上",
+      "essay_style": false,
+      "essay_note": ""
+    },
+    {
       "id": "huayan-cup-micro-essay-2",
       "name": "第二届「华燕杯」世界微散文有奖征文大赛",
       "organizer": "世界华文微型小说研究会、世界华文微型小说研究会美国分会",
@@ -55,7 +160,9 @@
       "status": "可投",
       "pending_reason": "",
       "eligibility": "面向全球华文写作者，不受年龄、职业和所在国家或地区限制，启事点名欢迎留学生。作品须本人中文原创、未在任何地方公开发表（含公众号、自媒体）",
-      "genres": ["散文"],
+      "genres": [
+        "散文"
+      ],
       "length": "每人限投一篇，800–1500 字为宜，上限 2000 字（含标点）",
       "script": "未说明",
       "submit": "网上",
@@ -65,6 +172,55 @@
       "essay_note": "",
       "notes": "主题必须是「移民故事」，留学、乡愁、文化碰撞、身份认同、家庭等都算。海外投稿发 2027huayan@gmail.com（国内邮箱是另一个，别发错）。Word 附件，题目下一行写作者名，名字后括号注明国籍；邮件主题「华燕杯参赛（原创）＋作品题目＋作者姓名＋所在国家或地区」；文末附真实姓名、笔名、国家、地址、电话、微信、邮箱，另附 200 字内简介。不收报名费。入围作品主办方可公益使用，原则上不付稿酬。",
       "link": "https://worldhorizon.cn/archives/67397"
+    },
+    {
+      "id": "bridport-short-story-2027",
+      "name": "Bridport Prize 2027 短篇小说",
+      "organizer": "Bridport Prize（英国）",
+      "region": "国际",
+      "deadline": "2027-05-31",
+      "deadline_tz": "英国时间，具体时刻看规则页",
+      "status": "可投",
+      "eligibility": "全球 16 岁以上作者都能投",
+      "genres": [
+        "小说"
+      ],
+      "length": "5000 词以内",
+      "prize": "一等 5000 英镑，二等 1000，三等 500，十个荣誉奖各 100；入选年度合集，文学经纪公司 A.M. Heath 读入围作品",
+      "fee": "15 英镑一篇",
+      "ai": "未提及",
+      "notes": "规则页有 AI 说明，没打开读；同一个奖还有诗、闪小说、长篇、回忆录组",
+      "link": "https://bridportprize.org.uk/the-competition/short-story/",
+      "lang": "英文",
+      "script": "英文",
+      "submit": "网上",
+      "essay_style": false,
+      "essay_note": ""
+    },
+    {
+      "id": "aesthetica-cwa-2027",
+      "name": "Aesthetica Creative Writing Award 2027",
+      "organizer": "Aesthetica Magazine（英国）",
+      "region": "国际",
+      "deadline": "2027-08-31",
+      "deadline_tz": "英国时间，主办方没写时刻；9 月 1–6 日可迟交，费用更高",
+      "status": "可投",
+      "eligibility": "国际比赛，读过的页面没写国籍、地区、年龄限制",
+      "genres": [
+        "小说",
+        "新诗"
+      ],
+      "length": "小说 2000 词以内，诗 40 行以内，主题不限",
+      "prize": "小说组和诗组冠军各 2500 英镑，入选年度合集",
+      "fee": "小说 18 英镑，诗 15 英镑；12 月 10 日前报名打七五折",
+      "ai": "未提及",
+      "notes": "已在别处发表或投过的作品也收",
+      "link": "https://www.aestheticamagazine.com/creative-writing-award/",
+      "lang": "英文",
+      "script": "英文",
+      "submit": "网上",
+      "essay_style": false,
+      "essay_note": ""
     }
   ],
   "upcoming": [
@@ -79,27 +235,132 @@
       "expected": "未知",
       "basis": "面向全球全日制本科生，你符合；官网只看到第七届（2019–2020）资料，新一届时间要关注 facebook.com/literaryaward",
       "link": "https://www.literary.arts.cuhk.edu.hk/"
+    },
+    {
+      "name": "Commonwealth Short Story Prize 2027",
+      "expected": "2027-01 开征",
+      "basis": "主办方页面写明 2027 年 1 月重开；但只收英联邦国家公民，她是中国籍不能投，只作参考",
+      "link": "https://commonwealthfoundation.com/short-story-prize/"
     }
   ],
   "excluded": [
-    { "name": "HKUST Literary Award 2026（科大文学奖）", "reason": "只收香港科技大学在读学生（高等研究院活动页写明「是次活动仅限香港科技大学在读学生参加」，人文学院公告页漏了这句）" },
-    { "name": "2026/27 学年国际征文大赛（IUOTA）", "reason": "按名次比例发奖的作文赛（前 10% 都是金奖），体裁写的是记叙文、论述文，12 月 7 日截止" },
-    { "name": "第四十五届全球华文学生文学奖", "reason": "只收高中、国中在学生" },
-    { "name": "第三届台湾克苏鲁神话文学奖、第四届临渊斋短篇通俗小说奖", "reason": "10 月 31 日已截止" },
-    { "name": "新加坡文学奖、马华文学奖", "reason": "限公民或永久居民，且已截止" },
-    { "name": "2026 第十六届全球华文文学星云奖", "reason": "8 月已截止" },
-    { "name": "第二十五届文治杯大学生写作大赛（上海交通大学）", "reason": "据汇总页 12 月 31 日截止，但找不到征稿启事原文，无法核实是否收海外高校学生，暂不列入" }
+    {
+      "name": "HKUST Literary Award 2026（科大文学奖）",
+      "reason": "只收香港科技大学在读学生（高等研究院活动页写明「是次活动仅限香港科技大学在读学生参加」，人文学院公告页漏了这句）"
+    },
+    {
+      "name": "2026/27 学年国际征文大赛（IUOTA）",
+      "reason": "按名次比例发奖的作文赛（前 10% 都是金奖），体裁写的是记叙文、论述文，12 月 7 日截止"
+    },
+    {
+      "name": "第四十五届全球华文学生文学奖",
+      "reason": "只收高中、国中在学生"
+    },
+    {
+      "name": "第三届台湾克苏鲁神话文学奖、第四届临渊斋短篇通俗小说奖",
+      "reason": "10 月 31 日已截止"
+    },
+    {
+      "name": "新加坡文学奖、马华文学奖",
+      "reason": "限公民或永久居民，且已截止"
+    },
+    {
+      "name": "2026 第十六届全球华文文学星云奖",
+      "reason": "8 月已截止"
+    },
+    {
+      "name": "第二十五届文治杯大学生写作大赛（上海交通大学）",
+      "reason": "据汇总页 12 月 31 日截止，但找不到征稿启事原文，无法核实是否收海外高校学生，暂不列入"
+    },
+    {
+      "name": "Commonwealth Short Story Prize（英联邦短篇小说奖）",
+      "reason": "只收英联邦国家公民（commonwealth citizens aged 18 and over），在新加坡读书不算"
+    },
+    {
+      "name": "Desperate Literature Short Fiction Prize",
+      "reason": "2026 届 4 月 30 日已截止，2027 届还没公布，已放进全年惯例"
+    },
+    {
+      "name": "The Writers' College Short Story Competition",
+      "reason": "2026 届 9 月 30 日已截止，2027 届 2 月开征，已放进全年惯例"
+    }
   ],
   "sources": [
-    { "url": "https://ias.hkust.edu.hk/events/xianggangkejidaxue-chuangyixiezuowenxuejiang", "title": "科大高等研究院：香港科技大学创意写作文学奖" },
-    { "url": "https://bhuntr.com/tw/competitions/wev52s051dq83o6n78", "title": "奖金猎人：第29届臺北文學獎" },
-    { "url": "https://art.ltn.com.tw/article/breakingnews/5643304", "title": "自由艺文网：第29届台北文学奖开放征件" },
-    { "url": "https://shss.hkust.edu.hk/news/hkust-literary-award", "title": "HKUST Literary Award" },
-    { "url": "https://bhuntr.com/tw/competitions/1ljnfbqrv36cko1fvz", "title": "奖金猎人：2027第二十屆阿公店溪文學獎" },
-    { "url": "https://bhuntr.com/tw/competitions/6q21noatcalgatvnm2", "title": "奖金猎人：2026/27 學年國際徵文大賽" },
-    { "url": "https://www.literary.arts.cuhk.edu.hk/details", "title": "新纪元全球华文青年文学奖 征稿细则（第七届）" },
-    { "url": "https://www.bookcouncil.sg/awards/slp-2026-zh", "title": "新加坡文学奖 2026" },
-    { "url": "https://chinesechamber.org.my/wp-content/uploads/2026/03/%E7%AC%AC19%E5%B1%8A%E9%A9%AC%E5%8D%8E%E6%96%87%E5%AD%A6%E5%A5%96-%E7%AE%80%E7%AB%A0.pdf", "title": "第19届马华文学奖简章" },
-    { "url": "https://worldhorizon.cn/archives/67397", "title": "华闻时空：第二届「华燕杯」世界微散文有奖征文大赛启事" }
+    {
+      "url": "https://ias.hkust.edu.hk/events/xianggangkejidaxue-chuangyixiezuowenxuejiang",
+      "title": "科大高等研究院：香港科技大学创意写作文学奖"
+    },
+    {
+      "url": "https://bhuntr.com/tw/competitions/wev52s051dq83o6n78",
+      "title": "奖金猎人：第29届臺北文學獎"
+    },
+    {
+      "url": "https://art.ltn.com.tw/article/breakingnews/5643304",
+      "title": "自由艺文网：第29届台北文学奖开放征件"
+    },
+    {
+      "url": "https://shss.hkust.edu.hk/news/hkust-literary-award",
+      "title": "HKUST Literary Award"
+    },
+    {
+      "url": "https://bhuntr.com/tw/competitions/1ljnfbqrv36cko1fvz",
+      "title": "奖金猎人：2027第二十屆阿公店溪文學獎"
+    },
+    {
+      "url": "https://bhuntr.com/tw/competitions/6q21noatcalgatvnm2",
+      "title": "奖金猎人：2026/27 學年國際徵文大賽"
+    },
+    {
+      "url": "https://www.literary.arts.cuhk.edu.hk/details",
+      "title": "新纪元全球华文青年文学奖 征稿细则（第七届）"
+    },
+    {
+      "url": "https://www.bookcouncil.sg/awards/slp-2026-zh",
+      "title": "新加坡文学奖 2026"
+    },
+    {
+      "url": "https://chinesechamber.org.my/wp-content/uploads/2026/03/%E7%AC%AC19%E5%B1%8A%E9%A9%AC%E5%8D%8E%E6%96%87%E5%AD%A6%E5%A5%96-%E7%AE%80%E7%AB%A0.pdf",
+      "title": "第19届马华文学奖简章"
+    },
+    {
+      "url": "https://worldhorizon.cn/archives/67397",
+      "title": "华闻时空：第二届「华燕杯」世界微散文有奖征文大赛启事"
+    },
+    {
+      "url": "https://www.shortstoryawards.com/",
+      "title": "2027 Next Generation Short Story Awards"
+    },
+    {
+      "url": "https://mastersreview.com/winter-short-story-award-for-new-writers/",
+      "title": "The Masters Review Winter Short Story Award for New Writers"
+    },
+    {
+      "url": "https://onthepremises.com/current-contest/",
+      "title": "On the Premises 第 48 期短篇小说比赛「Games People Play」"
+    },
+    {
+      "url": "https://www.nycmidnight.com/ssc",
+      "title": "NYC Midnight Short Story Challenge 2027"
+    },
+    {
+      "url": "https://bridportprize.org.uk/the-competition/short-story/",
+      "title": "Bridport Prize 2027 短篇小说"
+    },
+    {
+      "url": "https://www.aestheticamagazine.com/creative-writing-award/",
+      "title": "Aesthetica Creative Writing Award 2027"
+    },
+    {
+      "url": "https://www.desperateliterature.com/prize",
+      "title": "Desperate Literature Prize"
+    },
+    {
+      "url": "https://www.thewriterscollege.com/the-writers-college-annual-short-story-competition/",
+      "title": "The Writers' College Short Story Competition"
+    },
+    {
+      "url": "https://commonwealthfoundation.com/short-story-prize/",
+      "title": "Commonwealth Short Story Prize"
+    }
   ]
 }

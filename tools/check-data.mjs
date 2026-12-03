@@ -18,7 +18,8 @@ try {
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const REGIONS = ["台湾", "香港", "新加坡", "马来西亚", "中国大陆", "其他"];
+const REGIONS = ["台湾", "香港", "新加坡", "马来西亚", "中国大陆", "国际", "其他"];
+const LANGS = ["中文", "英文"];  // lang 可省略，省略按中文
 const STATUS = ["可投", "待确认"];
 const GENRES = ["小说", "散文", "新诗", "剧本", "评论", "其他"];
 const AI = ["禁止", "限制使用", "未提及", "允许"];
@@ -46,6 +47,7 @@ const ids = new Set();
   if (!Array.isArray(c.genres) || c.genres.some(g => !GENRES.includes(g)))
     errs.push(`${w} genres 必须是数组，取值 ${GENRES.join("/")}`);
   if (c.ai && !AI.includes(c.ai)) errs.push(`${w} ai 只能是 ${AI.join("/")}`);
+  if (c.lang && !LANGS.includes(c.lang)) errs.push(`${w} lang 只能是 ${LANGS.join("/")}`);
   if (typeof c.essay_style !== "boolean") errs.push(`${w} essay_style 必须是 true/false`);
   if (c.link && !/^https?:\/\//.test(c.link)) errs.push(`${w} link 不是网址`);
 });
@@ -84,6 +86,7 @@ const cids = new Set();
   if (c.status && !STATUS.includes(c.status)) cerrs.push(`${w} status 取值不对`);
   if (!Array.isArray(c.genres) || c.genres.some(g => !GENRES.includes(g))) cerrs.push(`${w} genres 取值不对`);
   if (c.ai && !AI.includes(c.ai)) cerrs.push(`${w} ai 取值不对`);
+  if (c.lang && !LANGS.includes(c.lang)) cerrs.push(`${w} lang 取值不对`);
 });
 cerrs.push(...errs.splice(0));
 if (cerrs.length) { console.error(cerrs.join("\n")); process.exit(1); }

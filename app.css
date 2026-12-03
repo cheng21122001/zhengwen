@@ -94,6 +94,7 @@ body[data-view="journals"] .month { font-family: var(--sans); font-weight: 400; 
 
 /* 筛选 */
 #filters { display: grid; gap: 8px; margin-bottom: 26px; }
+.row[hidden] { display: none; }
 .row { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
 .label { color: var(--faint); font-size: 11px; width: 2.4em; flex: none; letter-spacing: .1em; }
 .chip {

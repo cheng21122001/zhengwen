@@ -17,8 +17,10 @@ let cal = { items: [] };
 let jr = { items: [] };
 let view = load("zhengwen-view", "now");
 let marks = load(MARK_KEY, {});
-let filters = Object.assign({ region: "全部", genre: "全部", mark: "全部", hideNo: true, showPast: false }, load(FILTER_KEY, {}));
+let filters = Object.assign({ lang: "全部", region: "全部", genre: "全部", mark: "全部", hideNo: true, showPast: false }, load(FILTER_KEY, {}));
 const open = new Set();
+
+const langOf = c => c.lang || "中文";
 
 function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }
 function save(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
@@ -74,11 +76,14 @@ function renderFilters() {
   const pool = view === "year" ? cal.items : view === "journals" ? jr.items : data.contests;
   const regions = [...new Set(pool.map(c => c.region).filter(Boolean))];
   const genres = [...new Set(pool.flatMap(c => c.genres))];
+  const langs = [...new Set(pool.map(langOf))];
   const rows = {
+    lang: ["全部", ...langs],
     region: ["全部", ...regions],
     genre: ["全部", ...genres],
     mark: ["全部", "未标记", ...MARKS]
   };
+  $('.row[data-key="lang"]').hidden = langs.length < 2;
   for (const [key, opts] of Object.entries(rows)) {
     if (!opts.includes(filters[key])) filters[key] = "全部";
     const row = $(`.row[data-key="${key}"]`);
@@ -108,6 +113,7 @@ function visible(c) {
   const m = marks[c.id] || "";
   if (!filters.showPast && c._left < 0) return false;
   if (filters.hideNo && m === "不投" && filters.mark !== "不投") return false;
+  if (filters.lang !== "全部" && langOf(c) !== filters.lang) return false;
   if (filters.region !== "全部" && c.region !== filters.region) return false;
   if (filters.genre !== "全部" && !c.genres.includes(filters.genre)) return false;
   if (filters.mark === "未标记" && m) return false;
@@ -162,9 +168,10 @@ function card(c, i) {
     ["资格", esc(c.eligibility)],
     c.status === "待确认" ? ["待确认", `<span class="warn">${esc(c.pending_reason)}</span>`] : null,
     ["文类字数", esc(c.length)],
-    ["繁简", esc(c.script)],
+    ["文字", esc(c.script)],
     ["投稿", esc(c.submit)],
     ["奖金", esc(c.prize)],
+    c.fee ? ["报名费", esc(c.fee)] : null,
     ["AI", esc(c.ai)],
     c.essay_style ? ["注意", `<span class="warn">${esc(c.essay_note || "命题作文或限时现场写作")}</span>`] : null,
     c.notes ? ["备注", esc(c.notes)] : null,
@@ -225,6 +232,7 @@ function inWindow(c, m) {
 function renderYear() {
   const now = new Date().getMonth() + 1;
   const items = cal.items.filter(c =>
+    (filters.lang === "全部" || langOf(c) === filters.lang) &&
     (filters.region === "全部" || c.region === filters.region) &&
     (filters.genre === "全部" || c.genres.includes(filters.genre)));
   const live = cal.items.filter(c => inWindow(c, now)).length;
@@ -264,7 +272,8 @@ function yearCard(c, now, i) {
     ["主办", esc(c.organizer)],
     ["资格", esc(c.eligibility)],
     ["主题", esc(c.theme || "未说明")],
-    ["繁简", esc(c.script || "未说明")],
+    ["文字", esc(c.script || "未说明")],
+    c.fee ? ["报名费", esc(c.fee)] : null,
     ["AI", esc(c.ai || "未提及")],
     c.notes ? ["备注", esc(c.notes)] : null,
     ["核实", `${c.last_seen} 届`],
@@ -289,6 +298,7 @@ function yearCard(c, now, i) {
 function renderJournals() {
   const items = jr.items.filter(c => {
     const m = marks["j:" + c.id] || "";
+    if (filters.lang !== "全部" && langOf(c) !== filters.lang) return false;
     if (filters.genre !== "全部" && !c.genres.includes(filters.genre)) return false;
     if (filters.hideNo && m === "不投" && filters.mark !== "不投") return false;
     if (filters.mark === "未标记" && m) return false;

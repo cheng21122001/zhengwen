@@ -1,6 +1,6 @@
 # 征文
 
-本月在征、Yuri 有资格投的中文文学比赛。线上：https://cheng21122001.github.io/zhengwen/
+本月在征、Yuri 有资格投的中文和英文文学比赛。线上：https://cheng21122001.github.io/zhengwen/
 
 ## 数据怎么来
 
@@ -25,7 +25,7 @@
 字段：`id` `name` `organizer` `region` `open_month` `close_month`（1–12，不知道填 null，跨年如 10→1 也行）
 `window`（往届征件期原话，如「2026 届 6 月 1 日至 8 月 2 日」）`last_seen`（最近核实的届次年份）
 `status`（可投 / 待确认）`eligibility` `genres` `theme` `script` `ai` `essay_style` `notes`（可选）`link`。
-限设籍、限本国国籍的比赛不收进来。
+`lang`、`fee` 可选，含义同 contests.json。限设籍、限本国国籍的比赛不收进来。
 
 ## data/contests.json 格式
 
@@ -38,7 +38,8 @@
     "id": "lin-rong-san-2027",         // 稳定 id：拼音或英文短横线 + 届次年份；同一届比赛每月沿用同一个 id
     "name": "第二十三届林荣三文学奖",
     "organizer": "林荣三文化公益基金会",
-    "region": "台湾",                   // 台湾 / 香港 / 新加坡 / 马来西亚 / 中国大陆 / 其他
+    "region": "台湾",                   // 台湾 / 香港 / 新加坡 / 马来西亚 / 中国大陆 / 国际 / 其他
+    "lang": "中文",                     // 可省略，省略按中文；英文比赛填「英文」，script 也填「英文」
     "deadline": "2027-03-31",           // YYYY-MM-DD，按主办方当地日期
     "deadline_tz": "台北时间 23:59，邮戳为凭",
     "status": "可投",                   // 可投 / 待确认
@@ -49,6 +50,7 @@
     "script": "繁体",                   // 繁体 / 简体 / 繁简皆可 / 未说明
     "submit": "网上",                   // 网上 / 邮寄 / 网上或邮寄
     "prize": "小说首奖新台币 50 万",
+    "fee": "免费",                      // 可省略；英文比赛多数收报名费，写清币种
     "ai": "禁止",                       // 禁止 / 限制使用 / 未提及 / 允许
     "essay_style": false,               // 命题作文或限时现场写作 = true
     "essay_note": "",                   // essay_style 为 true 时写清楚是哪种
